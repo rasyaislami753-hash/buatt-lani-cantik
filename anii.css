@@ -1,0 +1,94 @@
+       body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #fce4ec;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            transition: background-color 1.5s ease;
+        }
+
+        .container {
+            text-align: center;
+            width: 90%;
+            max-width: 500px;
+            z-index: 10;
+        }
+
+        /* Bagian 1: Amplop */
+        #section1 {
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        #section1:hover { transform: scale(1.05); }
+        .envelope { font-size: 100px; color: #ec407a; }
+        .instruction {
+            margin-top: 10px;
+            color: #880e4f;
+            font-weight: bold;
+            letter-spacing: 2px;
+            animation: blink 1.5s infinite;
+        }
+
+        /* Bagian 2: Isi Surat */
+        #section2 {
+            display: none;
+            background: rgba(255, 255, 255, 0.9); /* Transparan dikit biar love kelihatan */
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            animation: fadeIn 1s ease-in;
+        }
+        .letter-content {
+            color: #444;
+            line-height: 1.6;
+            font-size: 1.1rem;
+            white-space: pre-line;
+            text-align: left;
+        }
+        .next-btn {
+            margin-top: 20px;
+            padding: 12px 25px;
+            background-color: #f06292;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* Bagian 3: Akhir */
+        #section3 {
+            display: none;
+            animation: fadeIn 1.5s ease-in;
+        }
+        .thanks-text {
+            color: #880e4f;
+            margin-bottom: 20px;
+        }
+
+        /* Animasi Hati Berterbangan */
+        .heart-bg {
+            position: absolute;
+            top: -10%;
+            color: #ff80ab;
+            font-size: 20px;
+            user-select: none;
+            z-index: 1;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        #music-container { position: absolute; visibility: hidden; }

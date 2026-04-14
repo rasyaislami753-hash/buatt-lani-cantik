@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surat Spesial Untuk Anii</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #fce4ec;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            transition: background-color 1.5s ease;
+        }
+
+        .container {
+            text-align: center;
+            width: 90%;
+            max-width: 500px;
+            z-index: 10;
+        }
+
+        /* Bagian 1: Amplop */
+        #section1 {
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        #section1:hover { transform: scale(1.05); }
+        .envelope { font-size: 100px; color: #ec407a; }
+        .instruction {
+            margin-top: 10px;
+            color: #880e4f;
+            font-weight: bold;
+            letter-spacing: 2px;
+            animation: blink 1.5s infinite;
+        }
+
+        /* Bagian 2: Isi Surat */
+        #section2 {
+            display: none;
+            background: rgba(255, 255, 255, 0.9); /* Transparan dikit biar love kelihatan */
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            animation: fadeIn 1s ease-in;
+        }
+        .letter-content {
+            color: #444;
+            line-height: 1.6;
+            font-size: 1.1rem;
+            white-space: pre-line;
+            text-align: left;
+        }
+        .next-btn {
+            margin-top: 20px;
+            padding: 12px 25px;
+            background-color: #f06292;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* Bagian 3: Akhir */
+        #section3 {
+            display: none;
+            animation: fadeIn 1.5s ease-in;
+        }
+        .thanks-text {
+            color: #880e4f;
+            margin-bottom: 20px;
+        }
+
+        /* Animasi Hati Berterbangan */
+        .heart-bg {
+            position: absolute;
+            top: -10%;
+            color: #ff80ab;
+            font-size: 20px;
+            user-select: none;
+            z-index: 1;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        #music-container { position: absolute; visibility: hidden; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <div id="section1" onclick="showSection2()">
+            <div class="envelope">✉️</div>
+            <p class="instruction">HARAP DI BACA</p>
+        </div>
+
+        <div id="section2">
+            <div class="letter-content">
+                Selamat Malam, Aniii yangg cantikk 🌙
+
+                aniii pasti sudah boboo yaa... hihihi,aniii celamatt boboo yaa,mimpi indah,bobo nyenyak,biarr becokk anii bicaa sekolaa hihihi,besok barengg akuu yaa,ehh mungkin anii buka ini subuh jadii bukan besok tapii nanti berangkat sekolaa bareng akuuu
+                kemarin kan tidaa jadii yaa,jadii sekarang kalo anii cekolaa harus barengg yasudaa celamatt istirahat anii yang cantikk semoga bobo nya nyenyak yaaa papaii..
+
+                Tidur yang nyenyak ya, sampai jumpaa besokkk... papaiii..
+            </div>
+            <button class="next-btn" onclick="showSection3()">Klik kalau sudah selesai baca ❤️</button>
+        </div>
+
+        <div id="section3">
+            <p class="thanks-text" id="finalText">maacii anii sudaa bacaa suratnyaa.... semogaa ani senang,beli kaca bareng si bagas,habis baca harap di balas..✨</p>
+            <div style="font-size: 60px;">🌸🌸🌸</div>
+        </div>
+
+        <div id="music-container"></div>
+    </div>
+
+    <script>
+        // Fungsi membuat animasi love berjatuhan
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-bg');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+            heart.style.opacity = Math.random();
+            document.body.appendChild(heart);
+
+            setTimeout(() => { heart.remove(); }, 5000);
+        }
+
+        function showSection2() {
+            document.getElementById('section1').style.display = 'none';
+            document.getElementById('section2').style.display = 'block';
+            document.body.style.backgroundColor = "#fffafa"; 
+
+            // Mulai animasi love berjatuhan
+            setInterval(createHeart, 300);
+
+            // Trigger Musik (dimulai setelah klik amplop)
+            const musicBox = document.getElementById('music-container');
+            musicBox.innerHTML = '<iframe src="https://www.youtube.com/watch?v=jStNaVCW838&list=RDjStNaVCW838&start_radio=1" allow="autoplay"></iframe>';
+        }
+
+        function showSection3() {
+            document.getElementById('section2').style.display = 'none';
+            document.getElementById('section3').style.display = 'block';
+
+            const thanksText = document.getElementById('finalText');
+            thanksText.style.fontSize = "2.5rem"; 
+            thanksText.style.fontFamily = "'Arial', sans-serif";
+            thanksText.style.fontWeight = "bold";
+            thanksText.style.color = "#880e4f";
+            
+            document.body.style.backgroundColor = "#f8bbd0";
+        }
+    </script>
+
+</body>
+</html>
